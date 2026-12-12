@@ -25,7 +25,7 @@
 .authStatus{font-size:13px;line-height:1.55;color:#c4b5fd;margin-top:12px;overflow-wrap:anywhere}.authMuted{font-size:12px;color:#9292a7;line-height:1.6;margin:10px 0}
 .planGrid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}.planCard{border:1px solid #ffffff18;background:#ffffff05;border-radius:15px;padding:13px}.planHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.planPrice{font-size:19px;font-weight:850}.planCard p{font-size:12px;color:#a5a5b8;line-height:1.5;margin:8px 0}.planAction{border:1px solid #8b5cf655;background:#8b5cf61c;color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer}.planCard.featured{border-color:#8b5cf688;background:linear-gradient(135deg,#8b5cf61a,#22d3ee0b)}
 @media(max-width:500px){.authPanel{padding:17px}.authTitle{font-size:21px}.accountButton{padding:8px 10px;font-size:12px}.topbar{gap:8px}}
-</style></head><body><div class="app"><aside class="sidebar" id="sidebar"><div class="logo"><div class="logoMark">⚡</div><span>Zyro AI</span><button class="sideSearch" title="Поиск по истории" onclick="showSideInfo('Поиск')">⌕</button></div><button class="new" onclick="newChat()">＋ <span>Новый чат</span></button><a href="/zyro-ai/report.html" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid #fb718566;border-radius:12px;background:#9f123922;color:#fecaca;text-decoration:none;font-size:14px;font-weight:800"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Сообщить об ошибке</span></a><nav class="sideNav" aria-label="Главное меню"><button class="navItem" onclick="showSideInfo('Изображения')"><span class="navIcon">▧</span>Изображения</button><button class="navItem" onclick="showSideInfo('Запланировано')"><span class="navIcon">◷</span>Запланировано</button><button class="navItem" onclick="showSideInfo('Библиотека')"><span class="navIcon">▤</span>Библиотека</button><button class="navItem" onclick="showSideInfo('Плагины')"><span class="navIcon">♧</span>Плагины</button><button class="navItem" onclick="showSideInfo('Codex')"><span class="navIcon">⌘</span>Codex</button><button class="navItem" onclick="showSideInfo('Обзор')"><span class="navIcon">•••</span>Обзор</button></nav><div class="sideGroup"><div class="sectionTitle">Проекты</div><button class="navItem mutedItem" onclick="showSideInfo('Проекты')">＋ Новый проект</button></div><div class="sideGroup recentGroup"><div class="sectionTitle">Недавние</div><div class="history" id="recentChats"><button class="chatItem active" onclick="newChat()">Новый разговор</button></div></div><div class="sideBottom">⚡ Zyro AI <span>· AI-помощник</span></div></aside><main class="main"><header class="topbar"><div class="topLeft"><button class="menu" onclick="toggleSidebar()">☰</button><div class="title">⚡ Zyro AI</div></div><div class="online"><i></i> AI онлайн</div><a href="/zyro-ai/report.html" aria-label="Сообщить об ошибке" style="position:fixed;right:18px;bottom:178px;z-index:99999;display:flex;align-items:center;gap:8px;border:1px solid #fb7185;border-radius:14px;background:#9f1239;color:#fff;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 8px 30px #0008">⚠ Ошибка</a><button id="accountButton" class="accountButton" onclick="openAccount()">Войти</button><a class="subscriptionsButton" href="/zyro-ai/business.html">Подписки</a><button id="zyroInstallButton" hidden style="border:1px solid rgba(139,92,246,.45);border-radius:10px;background:rgba(139,92,246,.15);color:#eee;padding:9px 12px;cursor:pointer;font-weight:600">⇩ Установить</button></header><section class="chat" id="chat"><div class="inner" id="inner"><div class="welcome" id="welcome"><div class="orb">✨</div><h1>Привет! Я <span class="gradient">Zyro AI</span></h1><p>Твой быстрый AI-помощник для идей, программирования, учёбы, текстов и создания сайтов.</p><a href="./ai-assistant.html" style="display:inline-block;margin-top:14px;color:#c4b5fd;font-size:13px;text-decoration:underline;text-underline-offset:4px">Возможности ZyroAI и ответы на вопросы</a><div class="cards"><button class="card" onclick="suggest('Создай современный сайт-портфолио на HTML и CSS')">💻<b>Создать сайт</b><span>Красивый интерфейс с нуля</span></button><button class="card" onclick="suggest('Объясни искусственный интеллект простыми словами')">🧠<b>Объяснить</b><span>Сложное простыми словами</span></button><button class="card" onclick="suggest('Придумай 10 необычных идей для проекта')">💡<b>Придумать</b><span>Идеи для проектов</span></button><button class="card" onclick="suggest('Напиши JavaScript код для красивого интерактивного меню')">⚙️<b>Написать код</b><span>HTML, CSS, JS и другое</span></button></div></div></div></section></main></div>
+.chatCaptcha{width:min(950px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center}.chatCaptcha.captchaActive{margin-bottom:8px}.chatCaptcha.captchaActive::before{content:"Подтверди, что ты человек, чтобы отправить запрос";color:#c4b5fd;font-size:12px;margin-bottom:6px}.fileNotice{flex-basis:100%;color:#fde68a;font-size:12px;line-height:1.5}.message.notice .bubble{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3);color:#fde68a;font-size:13px}.imageNote{display:block;margin-top:8px;color:#fde68a;font-size:12px}</style></head><body><div class="app"><aside class="sidebar" id="sidebar"><div class="logo"><div class="logoMark">⚡</div><span>Zyro AI</span><button class="sideSearch" title="Поиск по истории" onclick="showSideInfo('Поиск')">⌕</button></div><button class="new" onclick="newChat()">＋ <span>Новый чат</span></button><a href="/zyro-ai/report.html" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid #fb718566;border-radius:12px;background:#9f123922;color:#fecaca;text-decoration:none;font-size:14px;font-weight:800"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Сообщить об ошибке</span></a><nav class="sideNav" aria-label="Главное меню"><button class="navItem" onclick="showSideInfo('Изображения')"><span class="navIcon">▧</span>Изображения</button><button class="navItem" onclick="showSideInfo('Запланировано')"><span class="navIcon">◷</span>Запланировано</button><button class="navItem" onclick="showSideInfo('Библиотека')"><span class="navIcon">▤</span>Библиотека</button><button class="navItem" onclick="showSideInfo('Плагины')"><span class="navIcon">♧</span>Плагины</button><button class="navItem" onclick="showSideInfo('Codex')"><span class="navIcon">⌘</span>Codex</button><button class="navItem" onclick="showSideInfo('Обзор')"><span class="navIcon">•••</span>Обзор</button></nav><div class="sideGroup"><div class="sectionTitle">Проекты</div><button class="navItem mutedItem" onclick="showSideInfo('Проекты')">＋ Новый проект</button></div><div class="sideGroup recentGroup"><div class="sectionTitle">Недавние</div><div class="history" id="recentChats"><button class="chatItem active" onclick="newChat()">Новый разговор</button></div></div><div class="sideBottom">⚡ Zyro AI <span>· AI-помощник</span></div></aside><main class="main"><header class="topbar"><div class="topLeft"><button class="menu" onclick="toggleSidebar()">☰</button><div class="title">⚡ Zyro AI</div></div><div class="online"><i></i> AI онлайн</div><a href="/zyro-ai/report.html" aria-label="Сообщить об ошибке" style="position:fixed;right:18px;bottom:178px;z-index:99999;display:flex;align-items:center;gap:8px;border:1px solid #fb7185;border-radius:14px;background:#9f1239;color:#fff;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 8px 30px #0008">⚠ Ошибка</a><button id="accountButton" class="accountButton" onclick="openAccount()">Войти</button><a class="subscriptionsButton" href="/zyro-ai/business.html">Подписки</a><button id="zyroInstallButton" hidden style="border:1px solid rgba(139,92,246,.45);border-radius:10px;background:rgba(139,92,246,.15);color:#eee;padding:9px 12px;cursor:pointer;font-weight:600">⇩ Установить</button></header><section class="chat" id="chat"><div class="inner" id="inner"><div class="welcome" id="welcome"><div class="orb">✨</div><h1>Привет! Я <span class="gradient">Zyro AI</span></h1><p>Твой быстрый AI-помощник для идей, программирования, учёбы, текстов и создания сайтов.</p><a href="./ai-assistant.html" style="display:inline-block;margin-top:14px;color:#c4b5fd;font-size:13px;text-decoration:underline;text-underline-offset:4px">Возможности ZyroAI и ответы на вопросы</a><div class="cards"><button class="card" onclick="suggest('Создай современный сайт-портфолио на HTML и CSS')">💻<b>Создать сайт</b><span>Красивый интерфейс с нуля</span></button><button class="card" onclick="suggest('Объясни искусственный интеллект простыми словами')">🧠<b>Объяснить</b><span>Сложное простыми словами</span></button><button class="card" onclick="suggest('Придумай 10 необычных идей для проекта')">💡<b>Придумать</b><span>Идеи для проектов</span></button><button class="card" onclick="suggest('Напиши JavaScript код для красивого интерактивного меню')">⚙️<b>Написать код</b><span>HTML, CSS, JS и другое</span></button></div></div></div></section></main></div>
 <div class="authOverlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading" onclick="if(event.target===this)closeAccount()">
  <div class="authPanel">
   <div class="authTop"><div><div class="authTitle" id="authHeading">Аккаунт Zyro AI</div><div class="authMuted" style="margin-bottom:0">Войди, чтобы управлять своим аккаунтом и тарифом.</div></div><button class="authClose" onclick="closeAccount()" aria-label="Закрыть">×</button></div>
@@ -56,7 +56,7 @@
   </div>
  </div>
 </div>
-<div class="composerWrap"><div class="filePreview" id="filePreview"></div><div class="composer"><input id="fileInput" type="file" multiple accept="image/*,.pdf,.txt,.doc,.docx,.csv,.json,.xlsx,.xls,.zip"><button class="attach" id="attach" type="button" onclick="document.getElementById('fileInput').click()" title="Выбрать картинки и файлы">+</button><button class="attach" id="generateImageBtn" type="button" onclick="generateImage()" title="Создать изображение по описанию" aria-label="Создать изображение">🖼️</button><button id="voiceBtn" type="button" onclick="toggleVoiceInput()" title="Голосовой ввод" aria-label="Голосовой ввод">🎙️</button><textarea id="input" rows="1" placeholder="Спросите что-нибудь у Zyro AI..." autocomplete="off"></textarea><button class="send" id="send" onclick="sendMessage()">➤</button></div><div class="hint">Enter — отправить · Shift + Enter — новая строка</div></div><script>
+<div class="composerWrap"><div class="chatCaptcha" id="zyroChatTurnstile" aria-live="polite"></div><div class="filePreview" id="filePreview"></div><div class="composer"><input id="fileInput" type="file" multiple accept="image/*,.pdf,.txt,.doc,.docx,.csv,.json,.xlsx,.xls,.zip"><button class="attach" id="attach" type="button" onclick="document.getElementById('fileInput').click()" title="Выбрать картинки и файлы">+</button><button class="attach" id="generateImageBtn" type="button" onclick="generateImage()" title="Создать изображение по описанию" aria-label="Создать изображение">🖼️</button><button id="voiceBtn" type="button" onclick="toggleVoiceInput()" title="Голосовой ввод" aria-label="Голосовой ввод">🎙️</button><textarea id="input" rows="1" placeholder="Спросите что-нибудь у Zyro AI..." autocomplete="off"></textarea><button class="send" id="send" onclick="sendMessage()">➤</button></div><div class="hint">Enter — отправить · Shift + Enter — новая строка</div></div><script>
 const API_URL="https://restless-recipe-f74f.maksimcodify20.workers.dev";
 const STORAGE_KEY="zyro_chats";
 let chats=[];
@@ -124,13 +124,13 @@ function loadChats(){
 }
 function getTitle(list){const m=list.find(x=>x.role==='user'&&x.content);return (m?.content||'Новый чат').replace(/\s+/g,' ').trim().slice(0,42)||'Новый чат'}
 function persistChats(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));localStorage.setItem('zyro_active_chat',activeChatId||'');localStorage.removeItem('zyro_messages')}catch(e){console.warn('Не удалось сохранить историю чатов',e)}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));localStorage.setItem('zyro_active_chat',activeChatId||'');localStorage.removeItem('zyro_messages');return true}catch(e){console.warn('Не удалось сохранить историю чатов',e);return false}
 }
 function currentChat(){return chats.find(c=>c.id===activeChatId)}
 function saveCurrentChat(){
   const c=currentChat();if(!c)return;
   c.messages=messages.slice();c.title=getTitle(messages);c.updatedAt=Date.now();
-  persistChats();renderRecentChats();
+  const ok=persistChats();renderRecentChats();return ok;
 }
 function createChat(shouldRender=true){
   const c={id:makeId(),title:'Новый чат',messages:[],updatedAt:Date.now()};
@@ -143,7 +143,7 @@ function loadActiveChat(){
   const c=currentChat();messages=c?c.messages.slice():[];
   inner.replaceChildren();
   if(!messages.length) showWelcome();
-  messages.forEach(m=>renderMessage(m.role,m.content,false,m.files||[]));
+  messages.forEach(m=>renderMessage(m.role,m.content,m.files||[],m));
   renderRecentChats();scroll();
 }
 function showWelcome(){
@@ -160,6 +160,7 @@ function renderFilePreview(){
     const name=document.createElement('span');name.textContent=file.name+' · '+formatFileSize(file.size);card.append(name);
     const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Убрать файл';remove.onclick=()=>{selectedFiles.splice(index,1);renderFilePreview()};card.append(remove);filePreview.append(card);
   });
+  if(selectedFiles.length){const note=document.createElement('div');note.className='fileNotice';note.textContent='⚠️ '+FILES_NOTICE;filePreview.append(note)}
 }
 fileInput.addEventListener('change',()=>{
   for(const file of fileInput.files){
@@ -178,18 +179,71 @@ function addFileCards(box,files){
   });box.append(list);
 }
 function scroll(){setTimeout(()=>chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'}),30)}
-function renderMessage(role,content,files=[]){
+function safeImageSrc(src){return typeof src==='string'&&/^(data:image\/(png|jpe?g|webp|gif);base64,|https:\/\/)/i.test(src)?src:''}
+function appendImage(box,src,alt,notSaved){
+  const safe=safeImageSrc(src);
+  if(safe){
+    const img=document.createElement('img');img.className='generatedImage';img.src=safe;img.alt=alt||'Изображение Zyro AI';
+    img.onerror=()=>{img.remove();box.append(document.createTextNode(' Не удалось отобразить картинку.'))};
+    const link=document.createElement('a');link.className='imageDownload';link.href=safe;link.download='zyro-ai-image.jpg';link.textContent='⬇ Скачать изображение';link.target='_blank';link.rel='noopener';
+    box.append(img,document.createElement('br'),link);
+  }
+  if(notSaved){const n=document.createElement('span');n.className='imageNote';n.textContent=safe?'Изображение не сохранено в истории: в браузере закончилось место. Скачай его сейчас.':'Изображение не сохранилось в истории: в браузере не хватило места.';box.append(n)}
+}
+function renderMessage(role,content,files=[],extra={}){
   const row=document.createElement('div');row.className='message '+(role==='user'?'user':'ai');
   const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'👤':'⚡';
   const box=document.createElement('div');box.className='bubble';box.textContent=content;row.append(av,box);
   if(role==='user')addFileCards(box,files);
-  if(role==='assistant'){const a=document.createElement('div');a.className='actions';const c=document.createElement('button');c.className='action';c.textContent='Копировать';c.onclick=()=>navigator.clipboard?.writeText(content);a.append(c);box.append(a)}
+  if(role==='assistant'&&(extra.image||extra.imageNotSaved))appendImage(box,extra.image,extra.imageAlt,extra.imageNotSaved);
+  else if(role==='assistant'){const a=document.createElement('div');a.className='actions';const c=document.createElement('button');c.className='action';c.textContent='Копировать';c.onclick=()=>navigator.clipboard?.writeText(content);a.append(c);box.append(a)}
   inner.append(row);return row;
 }
-function addMessage(role,content,persist=true,files=[]){
-  renderMessage(role,content,files);
-  if(persist){messages.push({role,content});saveCurrentChat()}
+function addMessage(role,content,persist=true,files=[],extra={},stored=extra){
+  const row=renderMessage(role,content,files,extra);
+  if(persist){
+    const entry={role,content};
+    if(stored.image){entry.image=stored.image;entry.imageAlt=stored.imageAlt||''}
+    messages.push(entry);
+    if(!saveCurrentChat()&&entry.image){
+      // Хранилище переполнено: не трогаем старую историю, а сохраняем это сообщение без картинки.
+      delete entry.image;entry.imageNotSaved=true;saveCurrentChat();
+      const n=document.createElement('span');n.className='imageNote';n.textContent='Изображение не сохранено в истории: в браузере закончилось место. Скачай его сейчас.';row.querySelector('.bubble')?.append(n);
+    }
+  }
   scroll();
+}
+function showNotice(text){
+  const row=document.createElement('div');row.className='message ai notice';
+  const av=document.createElement('div');av.className='avatar';av.textContent='⚠️';
+  const box=document.createElement('div');box.className='bubble';box.textContent=text;
+  row.append(av,box);inner.append(row);scroll();
+}
+const FILES_NOTICE='Прикреплённые файлы пока не обрабатываются: Zyro AI видит только текст сообщения.';
+const MAX_CONTEXT_MESSAGES=20;
+function contextMessages(){
+  // Серверу уходит только конец разговора; полная история остаётся в браузере.
+  const list=messages.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'&&m.content.trim()).slice(-MAX_CONTEXT_MESSAGES).map(m=>({role:m.role,content:m.content}));
+  while(list.length&&list[0].role!=='user')list.shift();
+  return list;
+}
+function zyroStorableImage(src){
+  // Сжимаем картинку для истории, чтобы не переполнить localStorage.
+  if(!/^data:image\//i.test(src||''))return Promise.resolve(src);
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const scale=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight));
+        const canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+        canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+        const small=canvas.toDataURL('image/jpeg',0.82);
+        resolve(small.length<src.length?small:src);
+      }catch{resolve(src)}
+    };
+    img.onerror=()=>resolve(src);
+    img.src=src;
+  });
 }
 function typing(on){
   document.getElementById('typing')?.remove();if(!on)return;
@@ -211,7 +265,7 @@ async function generateImage(){
   const btn=document.getElementById('generateImageBtn');
   if(btn.disabled)return;
   document.getElementById('welcome')?.remove();
-  addMessage('user','🎨 Создай изображение: '+prompt);
+  addMessage('user','🎨 Создай изображение: '+rawPrompt);
   input.value='';resize();btn.disabled=true;btn.textContent='…';
   const wait=document.createElement('div');wait.className='message ai';wait.id='imageGenerating';
   wait.innerHTML='<div class="avatar">⚡</div><div class="bubble">🎨 Создаю изображение… Это может занять несколько секунд.</div>';inner.append(wait);scroll();
@@ -221,31 +275,22 @@ async function generateImage(){
     if(!r.ok)throw new Error(data.error||'Ошибка сервера');
     const imageUrl=data.dataURI||data.imageUrl||(data.image?'data:image/jpeg;base64,'+data.image:null);
     if(!imageUrl)throw new Error(data.error||'Сервер не вернул изображение. Проверь настройку Workers AI.');
+    if(!safeImageSrc(imageUrl))throw new Error('Сервер вернул изображение в неподдерживаемом формате.');
+    const storedImage=await zyroStorableImage(imageUrl);
     wait.remove();
-    const row=document.createElement('div');row.className='message ai';
-    const av=document.createElement('div');av.className='avatar';av.textContent='⚡';
-    const box=document.createElement('div');box.className='bubble';box.textContent='Готово! Вот твоё изображение:';
-    const img=document.createElement('img');img.className='generatedImage';img.src=imageUrl;img.alt=prompt;
-    img.onerror=()=>{img.remove();box.append(document.createTextNode(' Не удалось отобразить картинку.'))};
-    const link=document.createElement('a');link.className='imageDownload';link.href=imageUrl;link.download='zyro-ai-image.jpg';link.textContent='⬇ Скачать изображение';link.target='_blank';link.rel='noopener';
-    box.append(img,document.createElement('br'),link);row.append(av,box);inner.append(row);scroll();
+    addMessage('assistant','Готово! Вот твоё изображение:',true,[],{image:imageUrl,imageAlt:rawPrompt},{image:storedImage,imageAlt:rawPrompt});
   }catch(e){wait.remove();addMessage('assistant','❌ Не удалось создать изображение. '+e.message)}
   finally{btn.disabled=false;btn.textContent='🖼️';input.focus()}
 }
 async function sendMessage(){
   const text=input.value.trim();if((!text&&!selectedFiles.length)||send.disabled)return;
+  if(!text){document.getElementById('welcome')?.remove();showNotice(FILES_NOTICE+' Напиши вопрос текстом.');input.focus();return}
   document.getElementById('welcome')?.remove();const files=[...selectedFiles];
-  const shownText=text||(files.length?'Прикреплены файлы: '+files.map(f=>f.name).join(', '):'');
-  addMessage('user',shownText,true,files);selectedFiles=[];renderFilePreview();input.value='';resize();send.disabled=true;typing(true);
+  addMessage('user',text,true,files);selectedFiles=[];renderFilePreview();input.value='';resize();send.disabled=true;
+  if(files.length)showNotice(FILES_NOTICE+' Ответ будет только на текст.');
+  typing(true);
   try{
-    const normalizedQuestion=text.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[?!.,…]/g,' ').replace(/\\s+/g,' ').trim();
-    if(/кто самый главный воздухан/.test(normalizedQuestion)){
-      typing(false);
-      addMessage('assistant','👑 Алинур — самый главный воздухан! 😂🔥');
-      return;
-    }
-    if(!text&&files.length){typing(false);addMessage('assistant','Файлы прикреплены к сообщению. Чтобы я мог прочитать их содержимое или анализировать изображения, нужно дополнительно подключить обработку файлов в Cloudflare Worker.');return}
-    const r=await zyroApiFetch({messages});
+    const r=await zyroApiFetch({messages:contextMessages()});
     let data={};try{data=await r.json()}catch{}
     if(!r.ok)throw new Error(data.error||'Ошибка сервера');
     if(!data.answer)throw new Error('AI не вернул ответ');
@@ -314,7 +359,6 @@ loadChats();input.focus();
  */
 
 const ZYRO_TURNSTILE_SITE_KEY = "0x4AAAAAAFbUU94-IbQQ16z1";
-let zyroTurnstileWidgetId = null;
 let zyroTurnstilePromise = null;
 function zyroTurnstileReady(){
   return new Promise((resolve,reject)=>{
@@ -327,20 +371,29 @@ function zyroTurnstileReady(){
     poll();
   });
 }
-async function zyroTurnstileToken(){
+const zyroTurnstileWidgets={};
+function zyroCaptchaVisible(holder,on){
+  holder.classList.toggle("captchaActive",on);
+  if(on) holder.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+// holderId: "zyroChatTurnstile" (над полем ввода чата) или "zyroTurnstile" (в окне входа).
+async function zyroTurnstileToken(holderId="zyroChatTurnstile"){
   await zyroTurnstileReady();
-  const holder=document.getElementById("zyroTurnstile");
+  const holder=document.getElementById(holderId);
   if(!holder) throw new Error("Не найден блок CAPTCHA.");
-  if(zyroTurnstileWidgetId===null){
-    zyroTurnstileWidgetId=window.turnstile.render(holder,{
+  if(zyroTurnstileWidgets[holderId]===undefined){
+    zyroTurnstileWidgets[holderId]=window.turnstile.render(holder,{
       sitekey:ZYRO_TURNSTILE_SITE_KEY,
       execution:"execute",
       appearance:"interaction-only",
       callback:()=>{},
       "error-callback":()=>{},
-      "expired-callback":()=>{}
+      "expired-callback":()=>{},
+      "before-interactive-callback":()=>zyroCaptchaVisible(holder,true),
+      "after-interactive-callback":()=>zyroCaptchaVisible(holder,false)
     });
   }
+  const zyroTurnstileWidgetId=zyroTurnstileWidgets[holderId];
   return new Promise((resolve,reject)=>{
     let finished=false;
     const timeout=setTimeout(()=>{
@@ -368,11 +421,14 @@ async function zyroTurnstileToken(){
     }
   });
 }
-function zyroTurnstileReset(){
+function zyroTurnstileReset(holderId="zyroChatTurnstile"){
   try {
-    if (window.turnstile && zyroTurnstileWidgetId !== null) {
-      window.turnstile.reset(zyroTurnstileWidgetId);
+    const widgetId=zyroTurnstileWidgets[holderId];
+    if (window.turnstile && widgetId !== undefined) {
+      window.turnstile.reset(widgetId);
     }
+    const holder=document.getElementById(holderId);
+    if (holder) holder.classList.remove("captchaActive");
   } catch (error) {
     console.warn("Turnstile reset:", error);
   }
@@ -380,10 +436,10 @@ function zyroTurnstileReset(){
 
 // Используем только Cloudflare Turnstile для чата и авторизации.
 async function zyroHcaptchaToken() {
-  return await zyroTurnstileToken();
+  return await zyroTurnstileToken("zyroTurnstile");
 }
 function zyroHcaptchaReset() {
-  zyroTurnstileReset();
+  zyroTurnstileReset("zyroTurnstile");
 }
 
 const SUPABASE_URL = "https://wbcmectylxlyjkgqftvz.supabase.co";
