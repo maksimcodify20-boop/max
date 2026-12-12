@@ -3,7 +3,7 @@
 Инструкции для Claude Code в репозитории `maksimcodify20-boop/max`, где лежит сайт **Zyro AI**
 (https://zyro-ai.pages.dev/zyro-ai/).
 
-## Снимок проекта (проверено по коду, коммит `d07512c`, 2026-11-14)
+## Снимок проекта (проверено по коду, 2026-12-12, ветка этапа 1 `claude/stage-1-stabilization`)
 
 **Цель.** Zyro AI — бесплатный AI-помощник онлайн на русском языке. Возможности: чат с AI, генерация изображений, создание кода сайтов (Website Creator), а также страница услуг и заказов «Zyro AI Studio».
 
@@ -11,7 +11,7 @@
 - `@supabase/supabase-js@2` с jsDelivr (CDN);
 - Cloudflare Turnstile (`challenges.cloudflare.com/turnstile/v0/api.js`).
 
-Сайт работает как PWA: `zyro-ai/manifest.webmanifest` и `zyro-ai/sw.js` (кеш `zyro-ai-pwa-v2`, главный HTML отдаётся по стратегии network-first).
+Сайт работает как PWA: `zyro-ai/manifest.webmanifest` и `zyro-ai/sw.js` (кеш `zyro-ai-pwa-v3`: все 5 страниц под чистыми URL Pages и файлы приложения; страницы — network-first, статика — cache-first).
 
 **Backend.** Один Cloudflare Worker: `https://restless-recipe-f74f.maksimcodify20.workers.dev`. **Исходного кода Worker в этом репозитории нет.** По тексту ошибки во фронтенде можно предположить, что изображения генерирует Workers AI, но в коде это не проверено.
 
@@ -19,7 +19,7 @@
 ```
 index.html              редирект на ./zyro-ai/
 robots.txt, sitemap.xml  SEO в корне (robots ссылается на zyro-ai/sitemap-google.xml)
-README.md                сейчас содержит HTML-лендинг NOVA в блоке кода, а не описание Zyro AI
+README.md                описание Zyro AI
 .nojekyll
 zyro-ai/
   index.html             основное приложение: чат, история, файлы, голосовой ввод, изображения, аккаунт
@@ -34,19 +34,21 @@ zyro-ai/
 
 **API (вызовы Worker из фронтенда)**
 - `zyro-ai/index.html` → `POST API_URL`:
-  - чат: тело `{messages}`, ответ `{answer}`;
+  - чат: тело `{messages}` — последние 20 сообщений (`MAX_CONTEXT_MESSAGES`, только `role` и `content`), ответ `{answer}`;
   - изображение: тело `{action:'generate-image', prompt}`, ответ `dataURI` | `imageUrl` | `image` (base64).
   - Заголовки: `Authorization: Bearer <Supabase access_token>` (если пользователь вошёл) и `X-Turnstile-Token`. При ответе 401/403 или сообщении об истёкшей сессии запрос повторяется после `refreshSession()` (функция `zyroApiFetch`).
 - `website-creator.html` → `POST API_URL` с `{messages:[...]}`.
 - `business.html` и `report.html` → `POST <worker>/lead` с Turnstile-токеном.
 
-**База данных и авторизация.** Supabase Auth (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` в `zyro-ai/index.html`). Поддерживаются вход и регистрация по email и паролю (минимум 6 символов), восстановление пароля (`resetPasswordForEmail` и событие `PASSWORD_RECOVERY`) и выход. Captcha для auth: Turnstile (`zyroHcaptchaToken` — обёртка над Turnstile). **Запросов к таблицам Supabase (`.from(...)`) во фронтенде нет.** История чатов хранится только в `localStorage`: ключи `zyro_chats` и `zyro_active_chat` (старый ключ `zyro_messages` переносится в новый формат).
+**База данных и авторизация.** Supabase Auth (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` в `zyro-ai/index.html`). Поддерживаются вход и регистрация по email и паролю (минимум 6 символов), восстановление пароля (`resetPasswordForEmail` и событие `PASSWORD_RECOVERY`) и выход. Captcha: Turnstile, два виджета — `zyroChatTurnstile` над полем ввода чата и `zyroTurnstile` в окне входа (`zyroTurnstileToken(holderId)`). **Запросов к таблицам Supabase (`.from(...)`) во фронтенде нет.** История чатов хранится только в `localStorage`: ключи `zyro_chats` и `zyro_active_chat` (старый ключ `zyro_messages` переносится в новый формат). Сгенерированные изображения сохраняются в сообщении (`image`, сжатый JPEG); при переполнении хранилища — `imageNotSaved`, старая история не удаляется.
+
+**Ответы AI** выводятся через встроенный безопасный Markdown-рендер (`zyroRenderMarkdown`: только `createElement`/`textContent`, ссылки только http/https/mailto).
 
 **Cloudflare.** Хостинг на Pages, путь сайта `/zyro-ai/`. `wrangler.toml` в репозитории нет, настройки сборки и деплоя хранятся в панели Cloudflare. Используются Turnstile и Worker, указанный выше. `zyro-ai/_headers` задаёт заголовки nosniff, Referrer-Policy, `X-Frame-Options: DENY`, Permissions-Policy (camera и microphone только `self`), HSTS.
 
 **Наблюдения (зафиксированы, не исправлены)**
-- Прикреплённые файлы Worker не обрабатывает. Фронтенд прямо пишет, что нужна доработка Worker.
-- В `sendMessage` есть захардкоженный ответ-пасхалка на одну конкретную фразу.
+- Прикреплённые файлы Worker не обрабатывает; сайт предупреждает об этом, сообщение без текста не отправляется.
+- Ключи Turnstile разные: чат — один site key, `business.html` и `report.html` — другой. Website Creator не передаёт токен капчи и сессию. Требует проверки в коде Worker.
 - Блокировка F12 и правого клика — только сдерживающая мера, она не защищает код.
 
 ## Правила работы
