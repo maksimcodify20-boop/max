@@ -450,6 +450,7 @@ function zyroTurnstileReady(){
   });
 }
 const zyroTurnstileWidgets={};
+const zyroTurnstilePending={};
 function zyroCaptchaVisible(holder,on){
   holder.classList.toggle("captchaActive",on);
   if(on) holder.scrollIntoView({block:"nearest",behavior:"smooth"});
@@ -464,38 +465,45 @@ async function zyroTurnstileToken(holderId="zyroChatTurnstile"){
       sitekey:ZYRO_TURNSTILE_SITE_KEY,
       execution:"execute",
       appearance:"interaction-only",
-      callback:()=>{},
-      "error-callback":()=>{},
-      "expired-callback":()=>{},
+      callback:(token)=>{
+        const pending=zyroTurnstilePending[holderId];
+        if(pending) pending.finish(null,token);
+      },
+      "error-callback":(code)=>{
+        const pending=zyroTurnstilePending[holderId];
+        if(pending) pending.finish(new Error("Ошибка проверки CAPTCHA ("+String(code||"unknown")+"). Обнови страницу и попробуй снова."));
+      },
+      "expired-callback":()=>{
+        const pending=zyroTurnstilePending[holderId];
+        if(pending) pending.finish(new Error("Срок проверки CAPTCHA истёк. Попробуй ещё раз."));
+      },
+      "timeout-callback":()=>{
+        const pending=zyroTurnstilePending[holderId];
+        if(pending) pending.finish(new Error("Проверка CAPTCHA заняла слишком много времени. Попробуй ещё раз."));
+      },
       "before-interactive-callback":()=>zyroCaptchaVisible(holder,true),
       "after-interactive-callback":()=>zyroCaptchaVisible(holder,false)
     });
   }
-  const zyroTurnstileWidgetId=zyroTurnstileWidgets[holderId];
+  const widgetId=zyroTurnstileWidgets[holderId];
   return new Promise((resolve,reject)=>{
     let finished=false;
-    const timeout=setTimeout(()=>{
-      if(!finished){finished=true;reject(new Error("CAPTCHA не завершена. Попробуй ещё раз."))}
-    },120000);
+    const finish=(error,token)=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(timeout);
+      delete zyroTurnstilePending[holderId];
+      if(error) reject(error);
+      else if(token) resolve(token);
+      else reject(new Error("CAPTCHA не вернула токен. Попробуй ещё раз."));
+    };
+    const timeout=setTimeout(()=>finish(new Error("CAPTCHA не завершена за 2 минуты. Попробуй ещё раз.")),120000);
+    zyroTurnstilePending[holderId]={finish};
     try{
-      window.turnstile.reset(zyroTurnstileWidgetId);
-      window.turnstile.execute(zyroTurnstileWidgetId);
-      const original=window.turnstile.getResponse;
-      const started=Date.now();
-      const poll=()=>{
-        if(finished)return;
-        const token=window.turnstile.getResponse(zyroTurnstileWidgetId);
-        if(token){
-          finished=true;clearTimeout(timeout);resolve(token);return;
-        }
-        if(Date.now()-started>120000){
-          finished=true;clearTimeout(timeout);reject(new Error("CAPTCHA не завершена."));return;
-        }
-        setTimeout(poll,200);
-      };
-      poll();
+      window.turnstile.reset(widgetId);
+      window.turnstile.execute(widgetId);
     }catch(error){
-      finished=true;clearTimeout(timeout);reject(error);
+      finish(error instanceof Error?error:new Error(String(error)));
     }
   });
 }
